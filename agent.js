@@ -26,12 +26,15 @@ export class SiyadaAgent {
       const conversation = await Conversation.startSession({
         agentId: this.agentId,
 
-        overrides: {
-          agent: {
-            language: 'ar',
-            firstMessage: 'أهلاً وسهلاً! أنا سيادة، المساعد الذكي لشراكة سيادة والنافذة. كيف أقدر أساعدك اليوم؟',
-          },
-        },
+        // NOTE: overrides (language, firstMessage) must be enabled in
+        // ElevenLabs Dashboard → Agent → Security tab.
+        // If overrides cause instant disconnect, remove this block.
+        // overrides: {
+        //   agent: {
+        //     language: 'ar',
+        //     firstMessage: 'أهلاً وسهلاً! أنا سيادة، المساعد الذكي لشراكة سيادة والنافذة. كيف أقدر أساعدك اليوم؟',
+        //   },
+        // },
 
         onConnect: ({ conversationId }) => {
           console.log('[SiyadaAgent] onConnect:', conversationId);
