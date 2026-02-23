@@ -23,6 +23,25 @@
 <body>
   <div class="grain"></div>
 
+  <!-- Login Gate -->
+  <div class="login-gate" id="loginGate">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="login-brand-siyada">SIYADA</span>
+        <span class="login-brand-x">&times;</span>
+        <span class="login-brand-nafidha">AL NAFIDHA</span>
+      </div>
+      <div class="login-subtitle">AI Voice Agent</div>
+      <form id="loginForm" autocomplete="off">
+        <input type="text" class="login-input" id="loginUser" placeholder="Username" autocomplete="off" required>
+        <input type="password" class="login-input" id="loginPass" placeholder="Password" autocomplete="off" required>
+        <div class="login-error" id="loginError"></div>
+        <button type="submit" class="login-btn">Access Agent</button>
+      </form>
+      <div class="login-footer">Confidential &middot; Authorized Access Only</div>
+    </div>
+  </div>
+
   <!-- Three.js Canvas -->
   <canvas id="scene-canvas"></canvas>
 
@@ -67,6 +86,37 @@
 
   <!-- Error Banner -->
   <div class="error-banner" id="errorBanner"></div>
+
+  <!-- ═══ Login Gate Script ═══ -->
+  <script>
+    (function() {
+      const CREDS = { user: 'Dali', pass: 'Dali2026' };
+      const gate = document.getElementById('loginGate');
+      const form = document.getElementById('loginForm');
+      const errorEl = document.getElementById('loginError');
+
+      // Check session
+      if (sessionStorage.getItem('siyada_auth') === '1') {
+        gate.classList.add('hidden');
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const user = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value;
+
+        if (user === CREDS.user && pass === CREDS.pass) {
+          sessionStorage.setItem('siyada_auth', '1');
+          gate.classList.add('fade-out');
+          setTimeout(() => { gate.classList.add('hidden'); }, 500);
+          errorEl.textContent = '';
+        } else {
+          errorEl.textContent = 'Invalid credentials';
+          document.getElementById('loginPass').value = '';
+        }
+      });
+    })();
+  </script>
 
   <!-- ═══ Bootstrap Script ═══ -->
   <script type="module">
