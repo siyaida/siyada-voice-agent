@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سيادة — AI Voice Agent</title>
-  <meta name="description" content="Siyada AI Voice Agent — Live Arabic conversation powered by ElevenLabs Conversational AI with audio-reactive 3D visuals.">
+  <title>سيادة — AI Voice Agent | Demo</title>
+  <meta name="description" content="Siyada AI Voice Agent — Multi-industry demo with Arabic/English bilingual support powered by ElevenLabs Conversational AI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,12 +31,12 @@
         <span class="login-brand-x">&times;</span>
         <span class="login-brand-nafidha">AL NAFIDHA</span>
       </div>
-      <div class="login-subtitle">AI Voice Agent</div>
+      <div class="login-subtitle">AI Voice Agent — Demo</div>
       <form id="loginForm" autocomplete="off">
         <input type="text" class="login-input" id="loginUser" placeholder="Username" autocomplete="off" required>
         <input type="password" class="login-input" id="loginPass" placeholder="Password" autocomplete="off" required>
         <div class="login-error" id="loginError"></div>
-        <button type="submit" class="login-btn">Access Agent</button>
+        <button type="submit" class="login-btn">Access Demo</button>
       </form>
       <div class="login-footer">Confidential &middot; Authorized Access Only</div>
     </div>
@@ -55,37 +55,84 @@
         <span class="brand-x">&times;</span>
         <span class="brand-nafidha">AL NAFIDHA</span>
       </div>
-      <div class="connection-status">
-        <div class="status-dot" id="statusDot"></div>
-        <span id="statusText">غير متصل</span>
+
+      <!-- Industry Tabs -->
+      <div class="industry-tabs" id="industryTabs" role="tablist">
+        <button class="industry-tab active" data-industry="banking" role="tab" aria-selected="true">
+          <span class="industry-tab-icon">🏦</span>
+          <span class="industry-tab-label" data-key="industry_banking">المصرفية</span>
+        </button>
+        <button class="industry-tab" data-industry="healthcare" role="tab" aria-selected="false">
+          <span class="industry-tab-icon">🏥</span>
+          <span class="industry-tab-label" data-key="industry_healthcare">الصحة</span>
+        </button>
+        <button class="industry-tab" data-industry="education" role="tab" aria-selected="false">
+          <span class="industry-tab-icon">🎓</span>
+          <span class="industry-tab-label" data-key="industry_education">التعليم</span>
+        </button>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="top-right">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span class="lang-opt" data-lang="ar">AR</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang="en">EN</span>
+        </button>
+        <div class="connection-status">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText" data-key="status_disconnected">غير متصل</span>
+        </div>
       </div>
     </div>
 
-    <!-- Center: Agent Name + Voice Button -->
+    <!-- Center: Agent + Voice Button + Prompts -->
     <div class="center-section">
-      <div class="agent-name">سيادة</div>
+
+      <div class="agent-header">
+        <div class="agent-name" id="agentName">سيادة</div>
+        <div class="industry-badge" id="industryBadge">
+          <span class="badge-icon">🏦</span>
+          <span class="badge-text" data-key="industry_banking_desc">خدمات مصرفية وامتثال مالي</span>
+        </div>
+      </div>
+
       <div class="voice-btn-wrapper" id="voiceBtnWrapper" data-state="idle">
         <button class="voice-btn" id="voiceBtn" data-state="idle" aria-label="Start voice conversation">
-          <!-- Microphone icon -->
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V5z"/>
             <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
           </svg>
         </button>
       </div>
-      <div class="voice-label" id="voiceLabel">اضغط للتحدث مع سيادة</div>
+
+      <div class="voice-label" id="voiceLabel" data-key="label_idle">اضغط للتحدث مع سيادة</div>
+
+      <!-- Demo Prompts -->
+      <div class="prompts-section">
+        <div class="prompts-label">
+          <span class="prompts-label-icon">💬</span>
+          <span data-key="sample_questions">أسئلة مقترحة للتجربة</span>
+        </div>
+        <div class="prompts-grid" id="promptsGrid"></div>
+        <div class="prompts-hint" data-key="prompts_hint">انقر على سؤال لنسخه، ثم اقرأه بصوت عالٍ</div>
+      </div>
+
     </div>
 
     <!-- Transcript -->
     <div class="transcript-area" id="transcriptArea">
       <div class="transcript-inner" id="transcriptInner">
-        <div class="transcript-empty" id="transcriptEmpty">المحادثة ستظهر هنا</div>
+        <div class="transcript-empty" id="transcriptEmpty" data-key="transcript_empty">المحادثة ستظهر هنا</div>
       </div>
     </div>
   </div>
 
   <!-- Error Banner -->
   <div class="error-banner" id="errorBanner"></div>
+
+  <!-- Copy Toast -->
+  <div class="copy-toast" id="copyToast" data-key="copied">تم النسخ</div>
 
   <!-- ═══ Login Gate Script ═══ -->
   <script>
@@ -95,7 +142,6 @@
       const form = document.getElementById('loginForm');
       const errorEl = document.getElementById('loginError');
 
-      // Check session
       if (sessionStorage.getItem('siyada_auth') === '1') {
         gate.classList.add('hidden');
       }
@@ -123,42 +169,240 @@
     import { initVoiceScene } from './scene.js';
     import { SiyadaAgent } from './agent.js';
 
-    // ── Configuration ──────────────────────────────────────
-    // Replace with your ElevenLabs agent ID
+    // ── Configuration ──────────────────────────────────────────
     const AGENT_ID = 'agent_3401kj6bb8ztfqstgg7ka2dgdg9p';
 
-    // ── DOM refs ───────────────────────────────────────────
-    const canvas = document.getElementById('scene-canvas');
-    const voiceBtn = document.getElementById('voiceBtn');
+    // ── Bilingual Text Strings ──────────────────────────────────
+    const STRINGS = {
+      ar: {
+        agent_name: 'سيادة',
+        industry_banking: 'المصرفية',
+        industry_healthcare: 'الصحة',
+        industry_education: 'التعليم',
+        industry_banking_desc: 'خدمات مصرفية وامتثال مالي',
+        industry_healthcare_desc: 'حجز مواعيد وخدمات المرضى',
+        industry_education_desc: 'تسجيل طلاب وخدمات أولياء الأمور',
+        status_disconnected: 'غير متصل',
+        status_connecting: 'جاري الاتصال...',
+        status_connected: 'متصل',
+        status_disconnecting: 'جاري قطع الاتصال...',
+        label_idle: 'اضغط للتحدث مع سيادة',
+        label_connecting: 'جاري الاتصال...',
+        label_connected: 'متصل — اضغط لإنهاء',
+        label_speaking: 'سيادة تتحدث...',
+        label_listening: 'سيادة تستمع...',
+        source_ai: 'سيادة',
+        source_user: 'أنت',
+        sample_questions: 'أسئلة مقترحة للتجربة',
+        prompts_hint: 'انقر على سؤال لنسخه، ثم اقرأه بصوت عالٍ',
+        transcript_empty: 'المحادثة ستظهر هنا',
+        copied: 'تم النسخ ✓',
+      },
+      en: {
+        agent_name: 'Siyada',
+        industry_banking: 'Banking',
+        industry_healthcare: 'Healthcare',
+        industry_education: 'Education',
+        industry_banking_desc: 'Account services & compliance checks',
+        industry_healthcare_desc: 'Appointment booking & patient FAQ',
+        industry_education_desc: 'Student enrollment & parent support',
+        status_disconnected: 'Disconnected',
+        status_connecting: 'Connecting...',
+        status_connected: 'Connected',
+        status_disconnecting: 'Disconnecting...',
+        label_idle: 'Tap to talk with Siyada',
+        label_connecting: 'Connecting...',
+        label_connected: 'Connected — tap to end',
+        label_speaking: 'Siyada is speaking...',
+        label_listening: 'Siyada is listening...',
+        source_ai: 'Siyada',
+        source_user: 'You',
+        sample_questions: 'Suggested demo questions',
+        prompts_hint: 'Click a question to copy it, then read it aloud',
+        transcript_empty: 'Conversation will appear here',
+        copied: 'Copied ✓',
+      },
+    };
+
+    // ── Industry Configs ────────────────────────────────────────
+    const INDUSTRIES = {
+      banking: {
+        icon: '🏦',
+        accent: 'amber',
+        prompts: {
+          ar: [
+            'ما هو رصيد حسابي الجاري؟',
+            'كيف أفتح حساب توفير جديد؟',
+            'ما هي متطلبات الامتثال للتحويلات الدولية؟',
+            'أريد الإبلاغ عن معاملة مشبوهة',
+            'ما أسعار الفائدة على القروض الشخصية؟',
+          ],
+          en: [
+            "What's my current account balance?",
+            'How do I open a new savings account?',
+            'What are the compliance requirements for international transfers?',
+            'I want to report a suspicious transaction',
+            "What are the interest rates on personal loans?",
+          ],
+        },
+      },
+      healthcare: {
+        icon: '🏥',
+        accent: 'cyan',
+        prompts: {
+          ar: [
+            'أريد حجز موعد مع طبيب عام',
+            'ما هي ساعات عمل العيادة؟',
+            'كيف أجدد وصفتي الطبية؟',
+            'هل يمكنني طلب تقرير طبي؟',
+            'ما التحضيرات اللازمة قبل فحص الدم؟',
+          ],
+          en: [
+            'I need to book an appointment with a general practitioner',
+            'What are the clinic working hours?',
+            'How do I renew my prescription?',
+            'Can I request a medical report?',
+            'What preparations are needed before a blood test?',
+          ],
+        },
+      },
+      education: {
+        icon: '🎓',
+        accent: 'purple',
+        prompts: {
+          ar: [
+            'كيف أسجل ابني في المدرسة؟',
+            'ما هي الرسوم الدراسية للعام القادم؟',
+            'ما المناهج الدراسية المتاحة؟',
+            'متى يبدأ العام الدراسي الجديد؟',
+            'كيف أتابع تقدم ابنتي الأكاديمي؟',
+          ],
+          en: [
+            'How do I enroll my child in school?',
+            'What are the tuition fees for next year?',
+            'What curricula are available?',
+            'When does the new academic year start?',
+            "How do I track my child's academic progress?",
+          ],
+        },
+      },
+    };
+
+    // ── State ───────────────────────────────────────────────────
+    let currentLang = 'ar';
+    let currentIndustry = 'banking';
+
+    // ── DOM refs ────────────────────────────────────────────────
+    const canvas         = document.getElementById('scene-canvas');
+    const voiceBtn       = document.getElementById('voiceBtn');
     const voiceBtnWrapper = document.getElementById('voiceBtnWrapper');
-    const voiceLabel = document.getElementById('voiceLabel');
-    const statusDot = document.getElementById('statusDot');
-    const statusText = document.getElementById('statusText');
+    const voiceLabel     = document.getElementById('voiceLabel');
+    const statusDot      = document.getElementById('statusDot');
+    const statusText     = document.getElementById('statusText');
     const transcriptInner = document.getElementById('transcriptInner');
     const transcriptEmpty = document.getElementById('transcriptEmpty');
     const transcriptArea = document.getElementById('transcriptArea');
-    const errorBanner = document.getElementById('errorBanner');
+    const errorBanner    = document.getElementById('errorBanner');
+    const promptsGrid    = document.getElementById('promptsGrid');
+    const industryBadge  = document.getElementById('industryBadge');
+    const agentName      = document.getElementById('agentName');
+    const langToggle     = document.getElementById('langToggle');
+    const industryTabs   = document.getElementById('industryTabs');
+    const copyToast      = document.getElementById('copyToast');
 
-    // ── Init Three.js Scene ────────────────────────────────
+    // ── Init Three.js Scene ─────────────────────────────────────
     const sceneApi = initVoiceScene(canvas);
 
-    // ── Labels Map ─────────────────────────────────────────
-    const STATUS_LABELS = {
-      disconnected: 'غير متصل',
-      connecting: 'جاري الاتصال...',
-      connected: 'متصل',
-      disconnecting: 'جاري قطع الاتصال...',
-    };
+    // ── Text Helpers ────────────────────────────────────────────
+    function t(key) {
+      return STRINGS[currentLang][key] || key;
+    }
 
-    const VOICE_LABELS = {
-      idle: 'اضغط للتحدث مع سيادة',
-      connecting: 'جاري الاتصال...',
-      connected: 'متصل — اضغط لإنهاء',
-      speaking: 'سيادة تتحدث...',
-      listening: 'سيادة تستمع...',
-    };
+    function applyTexts() {
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        const str = STRINGS[currentLang][key];
+        if (str) el.textContent = str;
+      });
+    }
 
-    // ── UI State Helpers ───────────────────────────────────
+    // ── Language Toggle ─────────────────────────────────────────
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      // Highlight active lang option
+      langToggle.querySelectorAll('.lang-opt').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+      });
+
+      applyTexts();
+      renderPrompts();
+      updateAgentName();
+      setUIState(currentUIState);
+    }
+
+    langToggle.addEventListener('click', () => {
+      setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
+    // ── Industry Switching ───────────────────────────────────────
+    function setIndustry(industry) {
+      currentIndustry = industry;
+      const cfg = INDUSTRIES[industry];
+
+      // Update tab active state
+      industryTabs.querySelectorAll('.industry-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.industry === industry);
+        tab.setAttribute('aria-selected', tab.dataset.industry === industry ? 'true' : 'false');
+      });
+
+      // Update CSS accent
+      document.documentElement.setAttribute('data-industry', industry);
+
+      // Update badge
+      industryBadge.querySelector('.badge-icon').textContent = cfg.icon;
+      industryBadge.querySelector('.badge-text').textContent = t(`industry_${industry}_desc`);
+
+      renderPrompts();
+    }
+
+    industryTabs.querySelectorAll('.industry-tab').forEach(tab => {
+      tab.addEventListener('click', () => setIndustry(tab.dataset.industry));
+    });
+
+    // ── Prompt Chips ─────────────────────────────────────────────
+    function renderPrompts() {
+      const cfg = INDUSTRIES[currentIndustry];
+      const prompts = cfg.prompts[currentLang];
+      promptsGrid.innerHTML = '';
+
+      prompts.forEach(text => {
+        const chip = document.createElement('button');
+        chip.className = 'prompt-chip';
+        chip.textContent = text;
+        chip.addEventListener('click', () => copyPrompt(text, chip));
+        promptsGrid.appendChild(chip);
+      });
+    }
+
+    function copyPrompt(text, chipEl) {
+      navigator.clipboard.writeText(text).catch(() => {});
+      chipEl.classList.add('copied');
+      setTimeout(() => chipEl.classList.remove('copied'), 1200);
+      showCopyToast();
+    }
+
+    let toastTimer = null;
+    function showCopyToast() {
+      copyToast.textContent = t('copied');
+      copyToast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => copyToast.classList.remove('visible'), 2000);
+    }
+
+    // ── UI State ─────────────────────────────────────────────────
     let currentUIState = 'idle';
 
     function setUIState(state) {
@@ -166,9 +410,8 @@
       voiceBtn.dataset.state = state;
       voiceBtnWrapper.dataset.state = state;
       voiceLabel.dataset.state = state;
-      voiceLabel.textContent = VOICE_LABELS[state] || VOICE_LABELS.idle;
+      voiceLabel.textContent = t(`label_${state}`) || t('label_idle');
 
-      // Swap icon for stop when connected
       if (['connected', 'speaking', 'listening'].includes(state)) {
         voiceBtn.innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
       } else {
@@ -177,20 +420,23 @@
     }
 
     function setConnectionStatus(status) {
-      statusDot.dataset.status = status === 'connected' ? 'connected' :
-                                  status === 'connecting' ? 'connecting' :
-                                  status === 'disconnected' ? '' : '';
-      statusText.textContent = STATUS_LABELS[status] || STATUS_LABELS.disconnected;
+      statusDot.dataset.status = ['connected', 'connecting'].includes(status) ? status : '';
+      statusText.textContent = t(`status_${status}`) || t('status_disconnected');
     }
 
+    function updateAgentName() {
+      agentName.textContent = t('agent_name');
+    }
+
+    // ── Error Handling ────────────────────────────────────────────
     function showError(msg) {
       errorBanner.textContent = msg;
       errorBanner.classList.add('visible');
       setTimeout(() => errorBanner.classList.remove('visible'), 5000);
     }
 
+    // ── Transcript ────────────────────────────────────────────────
     function addTranscript(source, message) {
-      // Hide empty placeholder
       if (transcriptEmpty) transcriptEmpty.style.display = 'none';
 
       const div = document.createElement('div');
@@ -199,7 +445,7 @@
       const srcEl = document.createElement('div');
       srcEl.className = 'msg-source';
       srcEl.dataset.source = source;
-      srcEl.textContent = source === 'ai' ? 'سيادة' : 'أنت';
+      srcEl.textContent = source === 'ai' ? t('source_ai') : t('source_user');
 
       const msgEl = document.createElement('div');
       msgEl.className = 'msg-text';
@@ -208,67 +454,58 @@
       div.appendChild(srcEl);
       div.appendChild(msgEl);
       transcriptInner.appendChild(div);
-
-      // Auto-scroll
       transcriptArea.scrollTop = transcriptArea.scrollHeight;
     }
 
-    // ── Init Agent ─────────────────────────────────────────
+    // ── Init Agent ────────────────────────────────────────────────
     const agent = new SiyadaAgent(AGENT_ID, {
       onStatusChange(status) {
         setConnectionStatus(status);
-        if (status === 'connected') {
-          setUIState('listening');
-        } else if (status === 'disconnected') {
-          setUIState('idle');
-        } else if (status === 'connecting') {
-          setUIState('connecting');
-        }
+        if (status === 'connected') setUIState('listening');
+        else if (status === 'disconnected') setUIState('idle');
+        else if (status === 'connecting') setUIState('connecting');
       },
-
       onModeChange(mode) {
-        if (agent.status === 'connected') {
-          setUIState(mode); // 'speaking' or 'listening'
-        }
+        if (agent.status === 'connected') setUIState(mode);
       },
-
       onMessage(source, message) {
         addTranscript(source, message);
       },
-
       onAudioData(outputFreq, inputFreq) {
-        if (sceneApi) {
-          sceneApi.updateAudioData(outputFreq, inputFreq);
-        }
+        if (sceneApi) sceneApi.updateAudioData(outputFreq, inputFreq);
       },
-
       onConnect(conversationId) {
         console.log('[Siyada] Connected:', conversationId);
       },
-
       onDisconnect(details) {
         console.log('[Siyada] Disconnected:', details?.reason);
       },
-
       onError(msg) {
         showError(msg);
       },
     });
 
-    // ── Voice Button Click ─────────────────────────────────
+    // ── Voice Button ──────────────────────────────────────────────
     voiceBtn.addEventListener('click', () => {
       if (AGENT_ID === '__AGENT_ID_HERE__') {
-        showError('يرجى إضافة معرّف الوكيل (Agent ID) في index.html');
+        showError(currentLang === 'ar'
+          ? 'يرجى إضافة معرّف الوكيل في index.html'
+          : 'Please add your Agent ID in index.html');
         return;
       }
       agent.toggle();
     });
 
-    // ── Cleanup on page unload ─────────────────────────────
+    // ── Cleanup ───────────────────────────────────────────────────
     window.addEventListener('beforeunload', () => {
       agent.destroy();
       if (sceneApi) sceneApi.cleanup();
     });
+
+    // ── Initial Render ────────────────────────────────────────────
+    setLanguage('ar');
+    setIndustry('banking');
+
   </script>
 </body>
 </html>
