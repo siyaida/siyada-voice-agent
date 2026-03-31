@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js"></script>
 
   <script type="importmap">
   {
@@ -137,7 +138,7 @@
   <!-- ═══ Login Gate Script ═══ -->
   <script>
     (function() {
-      const CREDS = { user: 'Dali', pass: 'Dali2026' };
+      const CFG = window.SITE_CONFIG || {};
       const gate = document.getElementById('loginGate');
       const form = document.getElementById('loginForm');
       const errorEl = document.getElementById('loginError');
@@ -146,12 +147,18 @@
         gate.classList.add('hidden');
       }
 
-      form.addEventListener('submit', function(e) {
+      async function sha256(msg) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      form.addEventListener('submit', async function(e) {
         e.preventDefault();
         const user = document.getElementById('loginUser').value.trim();
         const pass = document.getElementById('loginPass').value;
+        const passHash = await sha256(pass);
 
-        if (user === CREDS.user && pass === CREDS.pass) {
+        if (user.toLowerCase() === (CFG.demoUser || '').toLowerCase() && passHash === CFG.demoPassHash) {
           sessionStorage.setItem('siyada_auth', '1');
           gate.classList.add('fade-out');
           setTimeout(() => { gate.classList.add('hidden'); }, 500);
@@ -169,8 +176,8 @@
     import { initVoiceScene } from './scene.js';
     import { SiyadaAgent } from './agent.js';
 
-    // ── Configuration ──────────────────────────────────────────
-    const AGENT_ID = 'agent_3401kj6bb8ztfqstgg7ka2dgdg9p';
+    // ── Configuration (injected at build time via site-config.js) ──
+    const AGENT_ID = (window.SITE_CONFIG || {}).agentId || '__AGENT_ID_HERE__';
 
     // ── Bilingual Text Strings ──────────────────────────────────
     const STRINGS = {

@@ -1,0 +1,4 @@
+site-config.js
+
+# Local Netlify folder
+.netlify
